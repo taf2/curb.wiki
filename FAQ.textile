@@ -9,3 +9,21 @@ then simply 'cd /thir/to/cd/' and "rake install EXTCONF_OPTS='--with-curl-dir=/u
 
 <b>Curl::Easy.new takes a long time to run.</b>
 Curl::Easy.new invokes curl_easy_init, which intern calls openssl functions - if libcurl was built using openssl.  On Mac OSX, I observed 0.1 second delays when calling curl_easy_init.   If you don't use SSL and need performance on Mac, I recommend NOT building libcurl with SSL support enabled.
+
+<b>Snow Leopard (OSX 10.6) - build errors</b>
+<pre>
+sudo rake install
+(in /Users/xxxx/work/github/curb)
+gcc -I. -I. -I/System/Library/Frameworks/Ruby.framework/Versions/1.8/usr/lib/ruby/1.8/universal-darwin10.0 -I. -DRUBY_EXTCONF_H=\"curb_config.h\"  -D_XOPEN_SOURCE -D_DARWIN_C_SOURCE   -fno-common -arch i386 -arch x86_64 -g -Os -pipe -fno-common -DENABLE_DTRACE  -fno-common  -pipe -fno-common  -I/opt/local/include -Wall  -c curb.c
+In file included from /opt/local/include/curl/curl.h:36,
+                 from curb.h:12,
+                 from curb.c:8:
+/opt/local/include/curl/curlrules.h:144: error: size of array ‘__curl_rule_01__’ is negative
+/opt/local/include/curl/curlrules.h:154: error: size of array ‘__curl_rule_02__’ is negative
+lipo: can't open input file: /var/tmp//ccmASHN7.out (No such file or directory)
+make: *** [curb.o] Error 1
+rake aborted!
+Make failed (status 2)
+/Users/aaron/work/github/curb/Rakefile:60
+(See full trace by running task with --trace)
+</pre>
