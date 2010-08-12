@@ -1,0 +1,3 @@
+<b>Why with easy.url I obtain an "old" url and not the last used?</b>
+.url gives the url that curb processed when it was initialized, to resolve, simply use the .last_effective_url method,
+[taf2]
