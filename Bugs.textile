@@ -1,3 +1,6 @@
+Please report issues here vai google groups: http://groups.google.com/group/curb---ruby-libcurl-bindings
+
+
 h3. cannot find -lgssapi_krb5
 
 When I try to install the curb-0.2.4.0 gem on 64 bit CentOS, I get:
