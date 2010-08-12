@@ -7,9 +7,11 @@ redirect_time didn't find the correct version of curl so always give the warning
 warning: Installed libcurl is too old to support redirect_time
 
 (latest curb(from this git), curl 7.19.2(latest as 30/11/08))
+<strong>Looking into this</strong> libcurl changed from using #define constants for these parts of the library to using an enum.
 
 <b>URL STORING BUG</b>:
 The url gives two 301(Moved permanently) and one 200, only the first url(search.ebay.com) is stored and the last(200 shop.ebay.com is skipped, normal behavior?):
+<strong>This is normal behavior</strong>.  What you want is the last_effective_url. [http://curl.haxx.se/libcurl/c/curl_easy_getinfo.html see libcurl documentation for details].
 
 <pre><code>
 def expand(url)
