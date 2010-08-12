@@ -6,3 +6,17 @@ redirect_time didn't find the correct version of curl so always give the warning
 warning: Installed libcurl is too old to support redirect_time
 
 (latest curb(from this git), curl 7.19.2(latest as 30/11/08))
+________________________________________
+The url gives two 301(Moved permanently) and one 200, only the first url(search.ebay.com) is stored and the last(200 shop.ebay.com is skipped, normal behavior?):
+
+<pre><code>
+def expand(url)
+  request = Curl::Easy.perform(url) do |curl|
+    curl.follow_location = true
+    curl.verbose = true
+  end
+  puts request.url
+end
+
+web = expand('http://search.ebay.com/search/search.dll?from=R40&_trksid=m37&satitle=ipod')
+</pre></code>
