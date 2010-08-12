@@ -1,6 +1,9 @@
 h3. Here you can write your found bugs:
 
 <b>Sample</b>:
+
 Explain the problem.
 <pre><code>Here goes your code</pre></code>
 Give version of ruby, curb and curl.
+
+bq. Status: 
