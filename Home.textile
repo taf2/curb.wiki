@@ -1,4 +1,4 @@
-h2. Sending multiple requests
+<h2>Sending multiple requests</h2>
 <pre>
     d1 = ""
     c1 = Curl::Easy.new("http://www.google.com/") do |curl|
