@@ -1,3 +1,11 @@
 <b>Why with easy.url I obtain an "old" url and not the last used?</b>
 .url gives the url that curb processed when it was initialized, to resolve, simply use the .last_effective_url method,
 [taf2]
+
+<b>How to compile curb in FreeBSD? [Tested under FreeBSD 7.1{DesktopBSD}]</b>
+install libcurl /usr/ports/ftp/curl
+install ruby /usr/ports/lang/ruby18
+do 'gem i curb', then you will receive an error message, at the end you will see:
+"Gem files will remain installed in /thir/to/cd/"
+then simply 'cd /thir/to/cd/'
+and rake install EXTCONF_OPTS='--with-curl-dir=/usr/local/'
