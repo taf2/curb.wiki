@@ -21,6 +21,8 @@ Curb - 0.2.3
 
 bq. Status: Unknown
 
+Please include the output of ruby ext/extconf.rb, most likely this means you don't have libcurl installed correctly.
+
 h3. Here you can write your found bugs:
 
 <b>Sample</b>:
