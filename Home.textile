@@ -1,1 +1,22 @@
-Welcome to the curb wiki!
+.h2 Sending multiple requests
+<pre>
+    d1 = ""
+    c1 = Curl::Easy.new("http://www.google.com/") do |curl|
+      curl.headers["User-Agent"] = "myapp-0.0"
+      curl.on_body {|d| d1 << d; d.length }
+    end
+
+    d2 = ""
+    c2 = Curl::Easy.new("http://www.yahoo.com/") do |curl|
+      curl.headers["User-Agent"] = "myapp-0.0"
+      curl.on_body {|d| d2 << d; d.length }
+    end
+
+    m = Curl::Multi.new
+
+    m.add( c1 )
+    m.add( c2 )
+
+    m.perform
+
+</pre>
