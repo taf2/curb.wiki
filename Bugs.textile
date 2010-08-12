@@ -27,8 +27,8 @@ curl-verbose*
 http://search.ebay.com/search/search.dll?from=R40&_trksid=m37&satitle=ipod
 
 instead of:
+(from curl-verbose*)
 > GET /items/_W0QQ_nkwZipodQQ_armrsZ1QQ_fromZR40QQ_mdoZ HTTP/1.1
-
 Host: shop.ebay.com
 
 </pre></code>
