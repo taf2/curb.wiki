@@ -1,7 +1,9 @@
 <h2> community</h2>
 Support forum for this project is at <a href="http://groups.google.com/group/curb---ruby-libcurl-bindings">http://groups.google.com/group/curb---ruby-libcurl-bindings</a>
 
----
+<h2>building on ubuntu</h2>
+the following .debs are required - libcurl3, libcurl3-gnutls, libcurl4-openssl-dev 
+
 <h2>Sending multiple requests</h2>
 <pre>
     d1 = ""
