@@ -1,4 +1,4 @@
-Please report issues here vai google groups: [[http://groups.google.com/group/curb---ruby-libcurl-bindings http://groups.google.com/group/curb---ruby-libcurl-bindings]]
+Please report issues here vai google groups: [[http://groups.google.com/group/curb---ruby-libcurl-bindings Questions and Bugs]]
 
 
 h3. cannot find -lgssapi_krb5
