@@ -21,4 +21,14 @@ def expand(url)
 end
 
 web = expand('http://search.ebay.com/search/search.dll?from=R40&_trksid=m37&satitle=ipod')
+
+output:
+curl-verbose*
+http://search.ebay.com/search/search.dll?from=R40&_trksid=m37&satitle=ipod
+
+instead of:
+> GET /items/_W0QQ_nkwZipodQQ_armrsZ1QQ_fromZR40QQ_mdoZ HTTP/1.1
+
+Host: shop.ebay.com
+
 </pre></code>
