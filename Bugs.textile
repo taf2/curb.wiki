@@ -1,12 +1,14 @@
 #Here you can write your found bugs:
 
+REDIRECT_TIME BUG:
 Hi, I appreciate much your work to maintain curb, here is the bug:
 
 redirect_time didn't find the correct version of curl so always give the warning:
 warning: Installed libcurl is too old to support redirect_time
 
 (latest curb(from this git), curl 7.19.2(latest as 30/11/08))
-________________________________________
+
+URL STORING BUG:
 The url gives two 301(Moved permanently) and one 200, only the first url(search.ebay.com) is stored and the last(200 shop.ebay.com is skipped, normal behavior?):
 
 <pre><code>
