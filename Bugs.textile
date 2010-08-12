@@ -1,3 +1,26 @@
+h3. no such file to load -- curb_core:
+
+<b>This is what I receive when require the lib</b>:
+
+Explain the problem.
+<pre><code>
+>> require 'rubygems'
+=> false
+>> require 'curb'
+LoadError: no such file to load -- curb_core
+        from /Library/Ruby/Site/1.8/rubygems/custom_require.rb:31:in `gem_original_require'
+        from /Library/Ruby/Site/1.8/rubygems/custom_require.rb:31:in `require'
+        from /Library/Ruby/Gems/1.8/gems/taf2-curb-0.2.3/ext/curb.rb:5
+        from /Library/Ruby/Site/1.8/rubygems/custom_require.rb:36:in `gem_original_require'
+        from /Library/Ruby/Site/1.8/rubygems/custom_require.rb:36:in `require'
+        from (irb):2
+</pre></code>
+Ruby - ruby 1.8.6 (2008-03-03 patchlevel 114) [universal-darwin9.0]
+Curl - curl 7.16.3
+Curb - 0.2.3 
+
+bq. Status: Unknown
+
 h3. Here you can write your found bugs:
 
 <b>Sample</b>:
