@@ -5,26 +5,26 @@ Support forum for this project is at [http://groups.google.com/group/curb---ruby
 the following .debs are required - libcurl3, libcurl3-gnutls, libcurl4-openssl-dev 
 
 <h2>Sending multiple requests</h2>
+```ruby
+  d1 = ""
+  c1 = Curl::Easy.new("http://www.google.com/") do |curl|
+    curl.headers["User-Agent"] = "myapp-0.0"
+    curl.on_body {|d| d1 << d; d.length }
+  end
 
-    d1 = ""
-    c1 = Curl::Easy.new("http://www.google.com/") do |curl|
-      curl.headers["User-Agent"] = "myapp-0.0"
-      curl.on_body {|d| d1 << d; d.length }
-    end
+  d2 = ""
+  c2 = Curl::Easy.new("http://www.yahoo.com/") do |curl|
+    curl.headers["User-Agent"] = "myapp-0.0"
+    curl.on_body {|d| d2 << d; d.length }
+  end
 
-    d2 = ""
-    c2 = Curl::Easy.new("http://www.yahoo.com/") do |curl|
-      curl.headers["User-Agent"] = "myapp-0.0"
-      curl.on_body {|d| d2 << d; d.length }
-    end
+  m = Curl::Multi.new
 
-    m = Curl::Multi.new
+  m.add( c1 )
+  m.add( c2 )
 
-    m.add( c1 )
-    m.add( c2 )
-
-    m.perform
-
+  m.perform
+```
 
 <h2> Installing Curb in Windows 7 </h2>
 
